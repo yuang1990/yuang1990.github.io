@@ -1,13 +1,30 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misc · Yuan Gao</title><meta name="description" content="Music and other interests outside mathematics."><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Yuan Gao<span>Mathematics · Nanjing University</span></a><nav aria-label="Main navigation"><a class="" href="index.html">Home</a><a class="" href="research.html">Research</a><a class="" href="teaching.html">Teaching</a><a class="" href="service.html">Academic service</a><a class="active" href="misc.html">Misc</a></nav></header><main id="main"><div class="page-head"><h1>Misc</h1><p class="lead">A place for my interests and projects outside mathematics.</p></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misc · Yuan Gao</title><meta name="description" content="Music and other interests outside mathematics."><link rel="stylesheet" href="style.css"><style>
+.music-list{max-width:760px;list-style:none;padding:0;margin:26px 0 0}
+.music-list li{display:grid;grid-template-columns:minmax(125px,180px) minmax(0,1fr);align-items:center;gap:20px;border-top:1px solid var(--line);padding:16px 0;margin:0}
+.music-list li:last-child{border-bottom:1px solid var(--line)}
+.music-list .song-title{font-size:17px;font-weight:500;color:var(--ink)}
+.music-list audio{display:block;width:100%;height:54px;min-width:0}
+@media(max-width:520px){.music-list li{grid-template-columns:1fr;gap:8px;padding:15px 0}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Yuan Gao<span>Mathematics · Nanjing University</span></a><nav aria-label="Main navigation"><a class="" href="index.html">Home</a><a class="" href="research.html">Research</a><a class="" href="teaching.html">Teaching</a><a class="" href="service.html">Academic service</a><a class="active" href="misc.html">Misc</a></nav></header><main id="main"><div class="page-head"><h1>Misc</h1><p class="lead">A place for my interests and projects outside mathematics.</p></div>
 <section class="section" id="music-creation" aria-labelledby="music-heading">
 <h2 id="music-heading">Music &amp; Creation</h2>
 <p>I enjoy singing and writing music.</p>
 <div id="music-works">
-<ul>
-<li><a href="https://drive.google.com/file/d/1fa-vbPBBcAEln9B59TvkjwERwgNeW6or/view?usp=drivesdk" lang="zh">山色</a></li>
-<li><a href="https://drive.google.com/file/d/1JaPsXZxHezVeLPydoWJbl0WYdffEXQuO/view?usp=drivesdk" lang="zh">踏晴</a></li>
-<li><a href="https://drive.google.com/file/d/1-XAIYpv7zUNRiFsbNp4hU92m9yr1AMgx/view?usp=drivesdk" lang="zh">风絮</a></li>
-<li><a href="https://drive.google.com/file/d/1yWhwXoZF2Lbs1ULP4f3ppqYy0DhVGd9a/view?usp=drivesdk" lang="zh">续曲——无终局</a></li>
+<ul class="music-list">
+<li><span class="song-title" lang="zh">雪落之后</span><audio controls preload="none" aria-label="Play 雪落之后"><source src="music/snow.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></li>
+<li><span class="song-title" lang="zh">山色</span><audio controls preload="none" aria-label="Play 山色"><source src="music/shanse.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></li>
+<li><span class="song-title" lang="zh">踏晴</span><audio controls preload="none" aria-label="Play 踏晴"><source src="music/taqing.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></li>
+<li><span class="song-title" lang="zh">风絮</span><audio controls preload="none" aria-label="Play 风絮"><source src="music/fengxu.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></li>
+<li><span class="song-title" lang="zh">续曲——无终局</span><audio controls preload="none" aria-label="Play 续曲——无终局"><source src="music/no-finale.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></li>
 </ul>
 </div>
+<script>
+const musicWorks = document.getElementById('music-works');
+musicWorks.addEventListener('play', event => {
+  if (!(event.target instanceof HTMLAudioElement)) return;
+  for (const player of musicWorks.querySelectorAll('audio')) {
+    if (player !== event.target && !player.paused) player.pause();
+  }
+}, true);
+</script>
 </section></main><footer><span>Yuan Gao · Nanjing University</span><a href="mailto:yuangao@nju.edu.cn">yuangao@nju.edu.cn</a></footer></body></html>
